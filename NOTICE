@@ -1,0 +1,11 @@
+Ultimate 2C dongle
+Copyright (C) 2026 halhadus <eneshakan45@proton.me>
+
+Includes U2C Firmware Toolkit host components from the preceding
+Halhadus/ultimate2c-xbox-media project, under GPL-3.0-or-later.
+Original file notices are retained. See SOURCES.md and LICENSE.
+
+The reference RAM CDC image includes Telink Semiconductor SDK components,
+Copyright Telink Semiconductor, under Apache License 2.0.
+See third_party/Apache-2.0.txt and the pinned SDK source for original notices.
+Vendor firmware is not included and is not covered by this project's license.
