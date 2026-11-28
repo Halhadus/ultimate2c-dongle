@@ -1,1 +1,0 @@
-unsigned int entry(unsigned int arg) { (void)arg; volatile unsigned char *p = (volatile unsigned char *)0x80007c; return (unsigned int)p[0] | ((unsigned int)p[1] << 8) | ((unsigned int)p[2] << 16) | ((unsigned int)p[3] << 24); }

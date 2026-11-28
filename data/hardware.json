@@ -1,0 +1,1624 @@
+{
+  "recorded": "2026-11-29",
+  "application_sha256": "cd33479dab17d9f137fbc2edf402cc3df417e33a34cac2d99867162edf250c0b",
+  "sdk_commit": "19fbf0cd289e558a4c299734380746e91ebdcd3f",
+  "hardware": {
+    "firmware_interface": 7,
+    "results": [
+      {
+        "name": "usb.framing",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "lengths": [
+            0,
+            1,
+            31,
+            44,
+            48,
+            63,
+            64,
+            108,
+            128,
+            172,
+            236,
+            252,
+            256
+          ]
+        },
+        "status": "pass",
+        "seconds": 0.061,
+        "suite": "resident"
+      },
+      {
+        "name": "chip",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": null,
+        "status": "pass",
+        "seconds": 0.001,
+        "suite": "resident"
+      },
+      {
+        "name": "flash.jedec",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": null,
+        "status": "pass",
+        "seconds": 0.001,
+        "suite": "resident"
+      },
+      {
+        "name": "sram.patterns",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "errors": 0,
+          "ticks": 852080
+        },
+        "status": "pass",
+        "seconds": 0.055,
+        "suite": "resident"
+      },
+      {
+        "name": "native.execution",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": "42 / 99",
+        "status": "pass",
+        "seconds": 0.003,
+        "suite": "resident"
+      },
+      {
+        "name": "cpu.bench",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": [
+          2447768005,
+          2866760
+        ],
+        "status": "pass",
+        "seconds": 0.181,
+        "suite": "resident"
+      },
+      {
+        "name": "timer.delay",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "ticks_1ms": 16016
+        },
+        "status": "pass",
+        "seconds": 0.002,
+        "suite": "resident"
+      },
+      {
+        "name": "timer.0",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "counter": 24022,
+          "system_ticks": 16088,
+          "clock_hz": 24000000
+        },
+        "status": "pass",
+        "seconds": 0.002,
+        "suite": "resident"
+      },
+      {
+        "name": "timer.1",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "counter": 24022,
+          "system_ticks": 16080,
+          "clock_hz": 24000000
+        },
+        "status": "pass",
+        "seconds": 0.002,
+        "suite": "resident"
+      },
+      {
+        "name": "timer.2",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "counter": 24030,
+          "system_ticks": 16080,
+          "clock_hz": 24000000
+        },
+        "status": "pass",
+        "seconds": 0.003,
+        "suite": "resident"
+      },
+      {
+        "name": "aes.ecb",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": "NIST AES-128 ECB vector",
+        "status": "pass",
+        "seconds": 0.002,
+        "suite": "resident"
+      },
+      {
+        "name": "aes.dma",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "sizes": [
+            16,
+            32,
+            48,
+            64,
+            80,
+            96,
+            112,
+            128
+          ],
+          "encrypt_decrypt": true
+        },
+        "status": "pass",
+        "seconds": 0.032,
+        "suite": "resident"
+      },
+      {
+        "name": "aes.dma-max",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "dma_buffer_bytes": 2048,
+          "payload_max": 2032,
+          "dma_job_payload_max": 256,
+          "cases": [
+            {
+              "bytes": 16,
+              "encrypt_ticks": 1760,
+              "decrypt_ticks": 1768,
+              "dma_jobs_per_direction": 1
+            },
+            {
+              "bytes": 128,
+              "encrypt_ticks": 10520,
+              "decrypt_ticks": 10520,
+              "dma_jobs_per_direction": 1
+            },
+            {
+              "bytes": 256,
+              "encrypt_ticks": 20536,
+              "decrypt_ticks": 20536,
+              "dma_jobs_per_direction": 1
+            },
+            {
+              "bytes": 272,
+              "encrypt_ticks": 22232,
+              "decrypt_ticks": 22224,
+              "dma_jobs_per_direction": 2
+            },
+            {
+              "bytes": 480,
+              "encrypt_ticks": 38496,
+              "decrypt_ticks": 38488,
+              "dma_jobs_per_direction": 2
+            },
+            {
+              "bytes": 496,
+              "encrypt_ticks": 39752,
+              "decrypt_ticks": 39744,
+              "dma_jobs_per_direction": 2
+            },
+            {
+              "bytes": 512,
+              "encrypt_ticks": 41000,
+              "decrypt_ticks": 40992,
+              "dma_jobs_per_direction": 2
+            },
+            {
+              "bytes": 768,
+              "encrypt_ticks": 61464,
+              "decrypt_ticks": 61456,
+              "dma_jobs_per_direction": 3
+            },
+            {
+              "bytes": 1008,
+              "encrypt_ticks": 80680,
+              "decrypt_ticks": 80672,
+              "dma_jobs_per_direction": 4
+            },
+            {
+              "bytes": 1024,
+              "encrypt_ticks": 81928,
+              "decrypt_ticks": 81920,
+              "dma_jobs_per_direction": 4
+            },
+            {
+              "bytes": 1536,
+              "encrypt_ticks": 122856,
+              "decrypt_ticks": 122840,
+              "dma_jobs_per_direction": 6
+            },
+            {
+              "bytes": 2016,
+              "encrypt_ticks": 161288,
+              "decrypt_ticks": 161264,
+              "dma_jobs_per_direction": 8
+            },
+            {
+              "bytes": 2032,
+              "encrypt_ticks": 162536,
+              "decrypt_ticks": 162520,
+              "dma_jobs_per_direction": 8
+            }
+          ],
+          "risc_after_dma": true
+        },
+        "status": "pass",
+        "seconds": 0.581,
+        "suite": "resident"
+      },
+      {
+        "name": "rng.variation",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "bytes": 256,
+          "distinct_words": 64,
+          "assessment": "variation check only"
+        },
+        "status": "pass",
+        "seconds": 0.003,
+        "suite": "resident"
+      },
+      {
+        "name": "adc.vbat",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "value": 3332,
+          "unit": "mV",
+          "vref_mV": 1172
+        },
+        "status": "pass",
+        "seconds": 0.002,
+        "suite": "resident"
+      },
+      {
+        "name": "adc.temperature",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "value": 31,
+          "unit": "C_estimate",
+          "vref_mV": 1172
+        },
+        "status": "pass",
+        "seconds": 0.002,
+        "suite": "resident"
+      },
+      {
+        "name": "gpio.snapshot",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": "40ffff0000ff1f0000dfdf0000ff3f0000ffff0000ffff0000ffff0000ff7b0004ffff0000ff0000",
+        "status": "pass",
+        "seconds": 0.002,
+        "suite": "resident"
+      },
+      {
+        "name": "pwm.internal",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": [
+          23,
+          1000,
+          250
+        ],
+        "status": "pass",
+        "seconds": 0.001,
+        "suite": "resident"
+      },
+      {
+        "name": "power.stall",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": [
+          16112
+        ],
+        "status": "pass",
+        "seconds": 0.002,
+        "suite": "resident"
+      },
+      {
+        "name": "rf.rssi",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "phy": "private-1m",
+          "channels": 79,
+          "raw_min": 4,
+          "raw_max": 56,
+          "distinct_peaks": 25,
+          "assessment": "RF configuration and energy readings; packet reception unverified"
+        },
+        "status": "pass",
+        "seconds": 0.033,
+        "suite": "resident"
+      },
+      {
+        "name": "clock.4",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "mhz": 4,
+          "measured_hz": 4000960,
+          "system_ticks": 400088,
+          "cpu_ticks": 100046,
+          "checksum": 1707857622,
+          "clock_register": 76,
+          "restored_hz": 24000000,
+          "loops": 10000,
+          "reply_recovered": true,
+          "generation": 1
+        },
+        "status": "pass",
+        "seconds": 4.044,
+        "suite": "resident"
+      },
+      {
+        "name": "clock.6",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "mhz": 6,
+          "measured_hz": 6000840,
+          "system_ticks": 266752,
+          "cpu_ticks": 100046,
+          "checksum": 1707857622,
+          "clock_register": 72,
+          "restored_hz": 24000000,
+          "loops": 10000,
+          "reply_recovered": false,
+          "generation": 2
+        },
+        "status": "pass",
+        "seconds": 0.024,
+        "suite": "resident"
+      },
+      {
+        "name": "clock.8",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "mhz": 8,
+          "measured_hz": 8000800,
+          "system_ticks": 200072,
+          "cpu_ticks": 100046,
+          "checksum": 1707857622,
+          "clock_register": 70,
+          "restored_hz": 24000000,
+          "loops": 10000,
+          "reply_recovered": false,
+          "generation": 3
+        },
+        "status": "pass",
+        "seconds": 0.02,
+        "suite": "resident"
+      },
+      {
+        "name": "clock.12",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "mhz": 12,
+          "measured_hz": 11999520,
+          "system_ticks": 133400,
+          "cpu_ticks": 100046,
+          "checksum": 1707857622,
+          "clock_register": 68,
+          "restored_hz": 24000000,
+          "loops": 10000,
+          "reply_recovered": false,
+          "generation": 4
+        },
+        "status": "pass",
+        "seconds": 0.015,
+        "suite": "resident"
+      },
+      {
+        "name": "clock.16",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "mhz": 16,
+          "measured_hz": 15999680,
+          "system_ticks": 100048,
+          "cpu_ticks": 100046,
+          "checksum": 1707857622,
+          "clock_register": 67,
+          "restored_hz": 24000000,
+          "loops": 10000,
+          "reply_recovered": false,
+          "generation": 5
+        },
+        "status": "pass",
+        "seconds": 0.013,
+        "suite": "resident"
+      },
+      {
+        "name": "clock.24",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "mhz": 24,
+          "measured_hz": 23994724,
+          "system_ticks": 66712,
+          "cpu_ticks": 100046,
+          "checksum": 1707857622,
+          "clock_register": 66,
+          "restored_hz": 24000000,
+          "loops": 10000,
+          "reply_recovered": false,
+          "generation": 6
+        },
+        "status": "pass",
+        "seconds": 0.011,
+        "suite": "resident"
+      },
+      {
+        "name": "clock.32",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "mhz": 32,
+          "measured_hz": 31989129,
+          "system_ticks": 50040,
+          "cpu_ticks": 100046,
+          "checksum": 1707857622,
+          "clock_register": 96,
+          "restored_hz": 24000000,
+          "loops": 10000,
+          "reply_recovered": false,
+          "generation": 7
+        },
+        "status": "pass",
+        "seconds": 0.01,
+        "suite": "resident"
+      },
+      {
+        "name": "clock.48",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "mhz": 48,
+          "measured_hz": 47960690,
+          "system_ticks": 33376,
+          "cpu_ticks": 100046,
+          "checksum": 1707857622,
+          "clock_register": 32,
+          "restored_hz": 24000000,
+          "loops": 10000,
+          "reply_recovered": false,
+          "generation": 8
+        },
+        "status": "pass",
+        "seconds": 0.009,
+        "suite": "resident"
+      },
+      {
+        "name": "rf.ble-1m",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "phy": "ble-1m",
+          "channels": 79,
+          "raw_min": 4,
+          "raw_max": 30,
+          "distinct_peaks": 20,
+          "assessment": "RF configuration and energy readings; packet reception unverified"
+        },
+        "status": "pass",
+        "seconds": 0.033,
+        "suite": "resident"
+      },
+      {
+        "name": "rf.ble-2m",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "phy": "ble-2m",
+          "channels": 79,
+          "raw_min": 9,
+          "raw_max": 83,
+          "distinct_peaks": 20,
+          "assessment": "RF configuration and energy readings; packet reception unverified"
+        },
+        "status": "pass",
+        "seconds": 0.033,
+        "suite": "resident"
+      },
+      {
+        "name": "rf.ble-1m-no-pn",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "phy": "ble-1m-no-pn",
+          "channels": 79,
+          "raw_min": 4,
+          "raw_max": 21,
+          "distinct_peaks": 11,
+          "assessment": "RF configuration and energy readings; packet reception unverified"
+        },
+        "status": "pass",
+        "seconds": 0.033,
+        "suite": "resident"
+      },
+      {
+        "name": "rf.ble-2m-no-pn",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "phy": "ble-2m-no-pn",
+          "channels": 79,
+          "raw_min": 9,
+          "raw_max": 25,
+          "distinct_peaks": 15,
+          "assessment": "RF configuration and energy readings; packet reception unverified"
+        },
+        "status": "pass",
+        "seconds": 0.033,
+        "suite": "resident"
+      },
+      {
+        "name": "rf.ble-lr-500k",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "phy": "ble-lr-500k",
+          "channels": 79,
+          "raw_min": 6,
+          "raw_max": 66,
+          "distinct_peaks": 23,
+          "assessment": "RF configuration and energy readings; packet reception unverified"
+        },
+        "status": "pass",
+        "seconds": 0.033,
+        "suite": "resident"
+      },
+      {
+        "name": "rf.ble-lr-125k",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "phy": "ble-lr-125k",
+          "channels": 79,
+          "raw_min": 4,
+          "raw_max": 79,
+          "distinct_peaks": 22,
+          "assessment": "RF configuration and energy readings; packet reception unverified"
+        },
+        "status": "pass",
+        "seconds": 0.033,
+        "suite": "resident"
+      },
+      {
+        "name": "rf.private-250k",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "phy": "private-250k",
+          "channels": 79,
+          "raw_min": 4,
+          "raw_max": 19,
+          "distinct_peaks": 12,
+          "assessment": "RF configuration and energy readings; packet reception unverified"
+        },
+        "status": "pass",
+        "seconds": 0.033,
+        "suite": "resident"
+      },
+      {
+        "name": "rf.private-500k",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "phy": "private-500k",
+          "channels": 79,
+          "raw_min": 4,
+          "raw_max": 75,
+          "distinct_peaks": 29,
+          "assessment": "RF configuration and energy readings; packet reception unverified"
+        },
+        "status": "pass",
+        "seconds": 0.033,
+        "suite": "resident"
+      },
+      {
+        "name": "rf.private-1m",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "phy": "private-1m",
+          "channels": 79,
+          "raw_min": 4,
+          "raw_max": 81,
+          "distinct_peaks": 18,
+          "assessment": "RF configuration and energy readings; packet reception unverified"
+        },
+        "status": "pass",
+        "seconds": 0.033,
+        "suite": "resident"
+      },
+      {
+        "name": "rf.private-2m",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "phy": "private-2m",
+          "channels": 79,
+          "raw_min": 8,
+          "raw_max": 56,
+          "distinct_peaks": 15,
+          "assessment": "RF configuration and energy readings; packet reception unverified"
+        },
+        "status": "pass",
+        "seconds": 0.033,
+        "suite": "resident"
+      },
+      {
+        "name": "rf.zigbee-250k",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "phy": "zigbee-250k",
+          "channels": 79,
+          "raw_min": 8,
+          "raw_max": 78,
+          "distinct_peaks": 29,
+          "assessment": "RF configuration and energy readings; packet reception unverified"
+        },
+        "status": "pass",
+        "seconds": 0.033,
+        "suite": "resident"
+      },
+      {
+        "name": "rf.hybee-500k",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "phy": "hybee-500k",
+          "channels": 79,
+          "raw_min": 7,
+          "raw_max": 34,
+          "distinct_peaks": 23,
+          "assessment": "RF configuration and energy readings; packet reception unverified"
+        },
+        "status": "pass",
+        "seconds": 0.033,
+        "suite": "resident"
+      },
+      {
+        "name": "rf.hybee-1m",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "phy": "hybee-1m",
+          "channels": 79,
+          "raw_min": 8,
+          "raw_max": 79,
+          "distinct_peaks": 20,
+          "assessment": "RF configuration and energy readings; packet reception unverified"
+        },
+        "status": "pass",
+        "seconds": 0.033,
+        "suite": "resident"
+      },
+      {
+        "name": "rf.hybee-2m",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "phy": "hybee-2m",
+          "channels": 79,
+          "raw_min": 8,
+          "raw_max": 79,
+          "distinct_peaks": 31,
+          "assessment": "RF configuration and energy readings; packet reception unverified"
+        },
+        "status": "pass",
+        "seconds": 0.033,
+        "suite": "resident"
+      },
+      {
+        "name": "rf.ant",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "phy": "ant",
+          "channels": 79,
+          "raw_min": 4,
+          "raw_max": 34,
+          "distinct_peaks": 19,
+          "assessment": "RF configuration and energy readings; packet reception unverified"
+        },
+        "status": "pass",
+        "seconds": 0.033,
+        "suite": "resident"
+      },
+      {
+        "name": "pke.mod-add",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": "256-bit modular addition",
+        "status": "pass",
+        "seconds": 0.003,
+        "suite": "resident"
+      },
+      {
+        "name": "flash.scratch",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "bytes": 4096,
+          "restored": true,
+          "backup": "build/standalone/scratch-before-1795904750312057522.bin"
+        },
+        "status": "pass",
+        "seconds": 0.265,
+        "suite": "resident"
+      },
+      {
+        "name": "rf.tx",
+        "stage": "operation",
+        "info_retries": 0,
+        "result": {
+          "tx_ticks": 3576,
+          "tone_us": 10000,
+          "assessment": "TX-complete flag; radiated signal unmeasured"
+        },
+        "status": "pass",
+        "seconds": 0.013,
+        "suite": "resident"
+      },
+      {
+        "name": "runtime.api",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "020000003400000000366e012639f4cb",
+        "status": "pass",
+        "seconds": 0.403
+      },
+      {
+        "name": "irq.timer0",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "0a000000",
+        "status": "pass",
+        "seconds": 0.41
+      },
+      {
+        "name": "irq.timer1",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "0a000000",
+        "status": "pass",
+        "seconds": 0.408
+      },
+      {
+        "name": "irq.timer2",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "0a000000",
+        "status": "pass",
+        "seconds": 0.411
+      },
+      {
+        "name": "trng.hardware",
+        "suite": "ram",
+        "assessment": "Hardware RBG output, not a statistical entropy certification",
+        "data_hex": "e0000000181600000100000080409231518638dffdfbcb33720bd9ab4a3349c46028f8273c2328ce0ebe0aeeb242417716072b01f181b9934f544337b612fd9ba7091242d970cc5ed99f9d206b77da90b727de744580af631e5a8468887f6417b2fbddca6b00aa5ed9bd167cfb394cbca113957a32d26a95a5769bdcb46c7dd6e054840e29f44a3acaec884a1f9998a9d655a0a4b9863deda476d6aad75b538df463ac92688f226ff1c89d6fa37c53bb4d0ff55f1e7403af34c6a183b02388fffddceaf65f7b0f0ae208e6cabed403d9b00cf7ac314e17af2b0260cddc1b94b9d4b7c36f345c31a8763dec60",
+        "distinct_words": 56,
+        "status": "pass",
+        "seconds": 0.391
+      },
+      {
+        "name": "uart.dma-tx",
+        "suite": "ram",
+        "assessment": "DMA TX-complete without pin mux; external waveform unverified",
+        "data_hex": "0100000000580000",
+        "status": "pass",
+        "seconds": 0.404
+      },
+      {
+        "name": "pwm.frame",
+        "suite": "ram",
+        "assessment": "Internal peripheral completion flag; pins are not configured",
+        "data_hex": "08000000",
+        "status": "pass",
+        "seconds": 0.406
+      },
+      {
+        "name": "pwm.dma",
+        "suite": "ram",
+        "assessment": "Internal peripheral completion flag; pins are not configured",
+        "data_hex": "02000000",
+        "status": "pass",
+        "seconds": 0.409
+      },
+      {
+        "name": "ir.timeout",
+        "suite": "ram",
+        "assessment": "Internal peripheral completion flag; pins are not configured",
+        "data_hex": "0400000000000000030000003f00000000000000ff3f000001606004",
+        "diagnostics": {
+          "status": 4,
+          "input_level": 0,
+          "count_mode": 3,
+          "counter": 63,
+          "high_ticks": 0,
+          "cycle_ticks": 16383,
+          "registers": 73424897
+        },
+        "status": "pass",
+        "seconds": 0.408
+      },
+      {
+        "name": "rc.32k",
+        "suite": "ram",
+        "assessment": "SDK oscillator calibration and clock restoration; accuracy unmeasured",
+        "data_hex": "08a301004200000055bd0700",
+        "status": "pass",
+        "seconds": 0.394
+      },
+      {
+        "name": "rc.24m",
+        "suite": "ram",
+        "assessment": "SDK oscillator calibration and clock restoration; accuracy unmeasured",
+        "data_hex": "201c000042000000f0ed0700",
+        "status": "pass",
+        "seconds": 0.388
+      },
+      {
+        "name": "rc.48m",
+        "suite": "ram",
+        "assessment": "SDK oscillator calibration and clock restoration; accuracy unmeasured",
+        "data_hex": "48db000042000000f91e0800",
+        "status": "pass",
+        "seconds": 0.391
+      },
+      {
+        "name": "qdec.registers",
+        "suite": "ram",
+        "assessment": "Configuration/readback; external signal path unverified",
+        "data_hex": "00000000",
+        "status": "pass",
+        "seconds": 0.432
+      },
+      {
+        "name": "mdec.registers",
+        "suite": "ram",
+        "assessment": "Configuration/readback; external signal path unverified",
+        "data_hex": "00000000",
+        "status": "pass",
+        "seconds": 0.436
+      },
+      {
+        "name": "pwm.channels-modes",
+        "suite": "ram",
+        "assessment": "Configuration/readback; external signal path unverified",
+        "data_hex": "00000000",
+        "status": "pass",
+        "seconds": 0.445
+      },
+      {
+        "name": "ir.registers",
+        "suite": "ram",
+        "assessment": "Configuration/readback; external signal path unverified",
+        "data_hex": "00000000",
+        "status": "pass",
+        "seconds": 0.443
+      },
+      {
+        "name": "comparator.registers",
+        "suite": "ram",
+        "assessment": "Configuration/readback; external signal path unverified",
+        "data_hex": "00000000",
+        "status": "pass",
+        "seconds": 0.442
+      },
+      {
+        "name": "dfifo.address",
+        "suite": "ram",
+        "assessment": "Configuration/readback; external signal path unverified",
+        "data_hex": "00000000",
+        "status": "pass",
+        "seconds": 0.446
+      },
+      {
+        "name": "spi.registers",
+        "suite": "ram",
+        "assessment": "Configuration/readback; external signal path unverified",
+        "data_hex": "00000000",
+        "status": "pass",
+        "seconds": 0.386
+      },
+      {
+        "name": "i2c.registers",
+        "suite": "ram",
+        "assessment": "Configuration/readback; external signal path unverified",
+        "data_hex": "00000000",
+        "status": "pass",
+        "seconds": 0.383
+      },
+      {
+        "name": "audio.clock",
+        "suite": "ram",
+        "assessment": "Configuration/readback; external signal path unverified",
+        "data_hex": "00000000",
+        "status": "pass",
+        "seconds": 0.431
+      },
+      {
+        "name": "smartcard.clock",
+        "suite": "ram",
+        "assessment": "Configuration/readback; external signal path unverified",
+        "data_hex": "00000000",
+        "status": "pass",
+        "seconds": 0.439
+      },
+      {
+        "name": "uart.baud",
+        "suite": "ram",
+        "assessment": "Baud generator configuration; external signal path unverified",
+        "data_hex": "0c800000",
+        "status": "pass",
+        "seconds": 0.392
+      },
+      {
+        "name": "audio.i2s-clock",
+        "suite": "ram",
+        "assessment": "I2S clock configuration; package pins unverified",
+        "data_hex": "00000000",
+        "status": "pass",
+        "seconds": 0.423
+      },
+      {
+        "name": "power.32k",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "41010000",
+        "status": "pass",
+        "seconds": 0.454
+      },
+      {
+        "name": "power.stall0",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "303f0000",
+        "status": "pass",
+        "seconds": 0.442
+      },
+      {
+        "name": "power.stall1",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "283f0000",
+        "status": "pass",
+        "seconds": 0.441
+      },
+      {
+        "name": "power.stall2",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "18400000",
+        "status": "pass",
+        "seconds": 0.443
+      },
+      {
+        "name": "pke.add.0",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "0500000000000000000000000000000000000000000000000000000000000000",
+        "status": "pass",
+        "seconds": 0.404
+      },
+      {
+        "name": "pke.add.1",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "status": "pass",
+        "seconds": 0.402
+      },
+      {
+        "name": "pke.add.2",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "1011111111111111000000000000000000000000000000000000000000000000",
+        "status": "pass",
+        "seconds": 0.401
+      },
+      {
+        "name": "pke.sub.0",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "502563fcc2cab9f3849e17a7adfae6bcffffffffffffffff00000000ffffffff",
+        "status": "pass",
+        "seconds": 0.404
+      },
+      {
+        "name": "pke.sub.1",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "4f2563fcc2cab9f3849e17a7adfae6bcffffffffffffffff00000000ffffffff",
+        "status": "pass",
+        "seconds": 0.405
+      },
+      {
+        "name": "pke.sub.2",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "1fb0a9fe8044efe4849e17a7adfae6bcffffffffffffffff00000000ffffffff",
+        "status": "pass",
+        "seconds": 0.402
+      },
+      {
+        "name": "pke.mul.0",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "0600000000000000000000000000000000000000000000000000000000000000",
+        "status": "pass",
+        "seconds": 0.403
+      },
+      {
+        "name": "pke.mul.1",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "502563fcc2cab9f3849e17a7adfae6bcffffffffffffffff00000000ffffffff",
+        "status": "pass",
+        "seconds": 0.404
+      },
+      {
+        "name": "pke.mul.2",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "cf1856fe886d2322747dd70aa01f120000000000000000000000000000000000",
+        "status": "pass",
+        "seconds": 0.401
+      },
+      {
+        "name": "pke.inv.0",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "a992317e61e5dc7942cf8bd3567d73deffffffffffffff7f00000080ffffff7f",
+        "status": "pass",
+        "seconds": 0.406
+      },
+      {
+        "name": "pke.inv.1",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "502563fcc2cab9f3849e17a7adfae6bcffffffffffffffff00000000ffffffff",
+        "status": "pass",
+        "seconds": 0.403
+      },
+      {
+        "name": "pke.inv.2",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "7b9d50d1429a94245e852e0f40954ad03d980836a3715d084226da460a6ed03b",
+        "status": "pass",
+        "seconds": 0.4
+      },
+      {
+        "name": "ecc.p256-mul",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "78996647fc480ba6351bf277e26989c0c31ab5040338528a7e4f038d187bf27cd17378229db7049e2982e93ce6ad7dbadb30749fc69a3d2940d08edb10557707",
+        "status": "pass",
+        "seconds": 0.408
+      },
+      {
+        "name": "ecc.p256-add",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "6cfde7c61b6641fb85a9adef21b7c6e665f14b1d95eff7c8440a33a6d1e4cb5e32507da227b1799a3db84f3836b02ad8eca2641ace064b377eff98490c643487",
+        "status": "pass",
+        "seconds": 0.408
+      },
+      {
+        "name": "ecc.p256-verify",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "",
+        "status": "pass",
+        "seconds": 0.403
+      },
+      {
+        "name": "ecdh.p256",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "7cf27b188d034f7e8a52380304b51ac3c08969e277f21b35a60b48fc47669978",
+        "status": "pass",
+        "seconds": 0.426
+      },
+      {
+        "name": "x25519.public",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "8520f0098930a754748b7ddcb43ef75a0dbf3a0d26381af4eba4a98eaa9b4e6a",
+        "status": "pass",
+        "seconds": 0.445
+      },
+      {
+        "name": "x25519.shared",
+        "suite": "ram",
+        "assessment": "functional",
+        "data_hex": "4a5d9d5ba4ce2de1728e3bf480350f25e07e21c947d19e3376f09b3c1e161742",
+        "status": "pass",
+        "seconds": 0.443
+      },
+      {
+        "name": "rf.access-conversion",
+        "suite": "ram",
+        "assessment": "Access-code conversion only",
+        "data_hex": "6a9a5aa634120000",
+        "status": "pass",
+        "seconds": 0.39
+      },
+      {
+        "name": "ecdsa.p256",
+        "suite": "ram",
+        "assessment": "Host composes PKE modular and ECC hardware operations across RAM programs",
+        "status": "pass",
+        "signature_hex": "7cf27b188d034f7e8a52380304b51ac3c08969e277f21b35a60b48fc4766997898a7c4051b05df32701bf473b5e6b9379a5c524eab6b16dc593c87c9e5e85e62"
+      },
+      {
+        "name": "rf.rx-idle.ble-1m",
+        "suite": "resident",
+        "assessment": "Bounded RX and USB recovery; no matching packet is required",
+        "status": "pass",
+        "received": 0,
+        "crc_valid": 0
+      },
+      {
+        "name": "rf.rx-idle.ble-2m",
+        "suite": "resident",
+        "assessment": "Bounded RX and USB recovery; no matching packet is required",
+        "status": "pass",
+        "received": 0,
+        "crc_valid": 0
+      },
+      {
+        "name": "rf.rx-idle.ble-1m-no-pn",
+        "suite": "resident",
+        "assessment": "Bounded RX and USB recovery; no matching packet is required",
+        "status": "pass",
+        "received": 0,
+        "crc_valid": 0
+      },
+      {
+        "name": "rf.rx-idle.ble-2m-no-pn",
+        "suite": "resident",
+        "assessment": "Bounded RX and USB recovery; no matching packet is required",
+        "status": "pass",
+        "received": 0,
+        "crc_valid": 0
+      },
+      {
+        "name": "rf.rx-idle.ble-lr-500k",
+        "suite": "resident",
+        "assessment": "Bounded RX and USB recovery; no matching packet is required",
+        "status": "pass",
+        "received": 0,
+        "crc_valid": 0
+      },
+      {
+        "name": "rf.rx-idle.ble-lr-125k",
+        "suite": "resident",
+        "assessment": "Bounded RX and USB recovery; no matching packet is required",
+        "status": "pass",
+        "received": 0,
+        "crc_valid": 0
+      },
+      {
+        "name": "rf.rx-idle.private-250k",
+        "suite": "resident",
+        "assessment": "Bounded RX and USB recovery; no matching packet is required",
+        "status": "pass",
+        "received": 0,
+        "crc_valid": 0
+      },
+      {
+        "name": "rf.rx-idle.private-500k",
+        "suite": "resident",
+        "assessment": "Bounded RX and USB recovery; no matching packet is required",
+        "status": "pass",
+        "received": 0,
+        "crc_valid": 0
+      },
+      {
+        "name": "rf.rx-idle.private-1m",
+        "suite": "resident",
+        "assessment": "Bounded RX and USB recovery; no matching packet is required",
+        "status": "pass",
+        "received": 0,
+        "crc_valid": 0
+      },
+      {
+        "name": "rf.rx-idle.private-2m",
+        "suite": "resident",
+        "assessment": "Bounded RX and USB recovery; no matching packet is required",
+        "status": "pass",
+        "received": 0,
+        "crc_valid": 0
+      },
+      {
+        "name": "rf.rx-idle.zigbee-250k",
+        "suite": "resident",
+        "assessment": "Bounded RX and USB recovery; no matching packet is required",
+        "status": "pass",
+        "received": 0,
+        "crc_valid": 0
+      },
+      {
+        "name": "rf.rx-idle.hybee-500k",
+        "suite": "resident",
+        "assessment": "Bounded RX and USB recovery; no matching packet is required",
+        "status": "pass",
+        "received": 0,
+        "crc_valid": 0
+      },
+      {
+        "name": "rf.rx-idle.hybee-1m",
+        "suite": "resident",
+        "assessment": "Bounded RX and USB recovery; no matching packet is required",
+        "status": "pass",
+        "received": 0,
+        "crc_valid": 0
+      },
+      {
+        "name": "rf.rx-idle.hybee-2m",
+        "suite": "resident",
+        "assessment": "Bounded RX and USB recovery; no matching packet is required",
+        "status": "pass",
+        "received": 0,
+        "crc_valid": 0
+      },
+      {
+        "name": "rf.rx-idle.ant",
+        "suite": "resident",
+        "assessment": "Bounded RX and USB recovery; no matching packet is required",
+        "status": "pass",
+        "received": 0,
+        "crc_valid": 0
+      },
+      {
+        "name": "power.suspend",
+        "suite": "ram",
+        "assessment": "Timed suspend/wakeup; power consumption unmeasured",
+        "before_native": [
+          24576,
+          8675328,
+          4096,
+          4064
+        ],
+        "before_stats": [
+          648981952,
+          12710,
+          0,
+          474012,
+          3253815,
+          0,
+          1638400,
+          0
+        ],
+        "call_error": "TimeoutError: native_call: CDC response timeout",
+        "after_native": [
+          24576,
+          8675328,
+          4096,
+          4064
+        ],
+        "after_stats": [
+          713613616,
+          12714,
+          0,
+          474092,
+          3254023,
+          0,
+          1638400,
+          0
+        ],
+        "reply_recovered": true,
+        "data_hex": "0200004020720200",
+        "suspend": {
+          "status": 1073741826,
+          "status_hex": "0x40000002",
+          "timer_wakeup": true,
+          "entered_suspend": true,
+          "gpio_error": false,
+          "elapsed_ticks": 160288,
+          "elapsed_ms": 10.018
+        },
+        "status": "pass",
+        "seconds": 4.47
+      },
+      {
+        "name": "reset.watchdog",
+        "suite": "reset",
+        "assessment": "Requested reset followed by re-enumeration and loss of the uploaded program",
+        "status": "pass"
+      },
+      {
+        "name": "reset.software",
+        "suite": "reset",
+        "assessment": "Requested reset followed by re-enumeration and loss of the uploaded program",
+        "status": "pass"
+      },
+      {
+        "name": "power.deep",
+        "suite": "reset",
+        "assessment": "Timer wakeup, analog marker and re-enumeration; retention additionally checks SRAM CRCs and seven upper-SRAM canaries",
+        "marker_before": "00",
+        "marker_after": "a5",
+        "wakeup": [
+          134,
+          0,
+          0,
+          134
+        ],
+        "status": "pass"
+      },
+      {
+        "name": "power.retention32k",
+        "suite": "reset",
+        "assessment": "Timer wakeup, analog marker and re-enumeration; retention additionally checks SRAM CRCs and seven upper-SRAM canaries",
+        "marker_before": "00",
+        "trace_before": "02",
+        "marker_after": "a5",
+        "wake_trace": {
+          "raw": 66,
+          "stage": 64,
+          "phase": "startup"
+        },
+        "wakeup": [
+          134,
+          1,
+          0,
+          134
+        ],
+        "retention": {
+          "magic": 827478101,
+          "resident_crc_before": 2613501622,
+          "resident_crc_after": 2613501622,
+          "program_crc_before": 3113126028,
+          "program_crc_after": 3113126028,
+          "canary_errors": 0,
+          "raw_wakeup": 134,
+          "raw_retention": 3
+        },
+        "status": "pass"
+      },
+      {
+        "name": "mdec.frame",
+        "suite": "external",
+        "requires": "Manchester source on a bonded MDEC input; args: selector, unused, timeout_us",
+        "status": "skipped"
+      },
+      {
+        "name": "qdec.steps",
+        "suite": "external",
+        "requires": "Quadrature source; args: channel-A selector, channel-B selector, duration_us",
+        "status": "skipped"
+      },
+      {
+        "name": "gpio.levels",
+        "suite": "external",
+        "requires": "Selected GPIO connected to measurement fixture; args: SDK pin, dwell_us",
+        "status": "skipped"
+      },
+      {
+        "name": "comparator.voltage",
+        "suite": "external",
+        "requires": "Known input voltage on a comparator channel; args: channel",
+        "status": "skipped"
+      },
+      {
+        "name": "ir.capture",
+        "suite": "external",
+        "requires": "Known pulse source; args: SDK pin, duration_us",
+        "status": "skipped"
+      },
+      {
+        "name": "uart.loopback",
+        "suite": "external",
+        "requires": "Wired TX/RX loopback; args: TX pin, RX pin, baud, timeout_us; payload appended",
+        "status": "skipped"
+      },
+      {
+        "name": "spi.loopback",
+        "suite": "external",
+        "requires": "Wired MOSI/MISO; args: SCLK, CS, SDO, SDI SDK pins; payload appended",
+        "status": "skipped"
+      },
+      {
+        "name": "i2c.read",
+        "suite": "external",
+        "requires": "Known I2C slave; args: SDA, SCL, wire-format ID, byte address, byte count",
+        "status": "skipped"
+      },
+      {
+        "name": "adc.voltage",
+        "suite": "external",
+        "requires": "Known input voltage; args: SDK ADC GPIO pin",
+        "status": "skipped"
+      },
+      {
+        "name": "audio.amic",
+        "suite": "external",
+        "requires": "Microphone/input source; args: sample-rate enum, duration_us",
+        "status": "skipped"
+      },
+      {
+        "name": "audio.dmic",
+        "suite": "external",
+        "requires": "Digital microphone and bonded pins; args: sample-rate enum, duration_us",
+        "status": "skipped"
+      },
+      {
+        "name": "audio.sdm",
+        "suite": "external",
+        "requires": "Output measurement fixture; args: sample-rate enum, duration_us, SDM pin-group enum",
+        "status": "skipped"
+      },
+      {
+        "name": "smartcard.atr",
+        "suite": "external",
+        "requires": "Compatible card and level/power interface; args: RST GPIO, VCC-control GPIO, TRX enum",
+        "status": "skipped"
+      },
+      {
+        "name": "rf.iq",
+        "suite": "external",
+        "requires": "Known CTE transmitter; args: frequency_MHz, access_code, timeout_us; single-antenna IQ capture",
+        "status": "skipped"
+      },
+      {
+        "name": "audio.i2s-input",
+        "suite": "external",
+        "requires": "I2S source on SDK PD2/PD3/PD7 routing; args: duration_us; package dependent",
+        "status": "skipped"
+      },
+      {
+        "name": "audio.i2s-output",
+        "suite": "external",
+        "requires": "I2S output instrument on SDK PD2/PD4/PD7 routing; args: duration_us; package dependent",
+        "status": "skipped"
+      },
+      {
+        "name": "rf.peer.ble-1m",
+        "suite": "external",
+        "requires": "Known matching transmitter; phy, mhz, access, timeout_us, offset and expect_hex",
+        "status": "skipped"
+      },
+      {
+        "name": "rf.peer.ble-2m",
+        "suite": "external",
+        "requires": "Known matching transmitter; phy, mhz, access, timeout_us, offset and expect_hex",
+        "status": "skipped"
+      },
+      {
+        "name": "rf.peer.ble-1m-no-pn",
+        "suite": "external",
+        "requires": "Known matching transmitter; phy, mhz, access, timeout_us, offset and expect_hex",
+        "status": "skipped"
+      },
+      {
+        "name": "rf.peer.ble-2m-no-pn",
+        "suite": "external",
+        "requires": "Known matching transmitter; phy, mhz, access, timeout_us, offset and expect_hex",
+        "status": "skipped"
+      },
+      {
+        "name": "rf.peer.ble-lr-500k",
+        "suite": "external",
+        "requires": "Known matching transmitter; phy, mhz, access, timeout_us, offset and expect_hex",
+        "status": "skipped"
+      },
+      {
+        "name": "rf.peer.ble-lr-125k",
+        "suite": "external",
+        "requires": "Known matching transmitter; phy, mhz, access, timeout_us, offset and expect_hex",
+        "status": "skipped"
+      },
+      {
+        "name": "rf.peer.private-250k",
+        "suite": "external",
+        "requires": "Known matching transmitter; phy, mhz, access, timeout_us, offset and expect_hex",
+        "status": "skipped"
+      },
+      {
+        "name": "rf.peer.private-500k",
+        "suite": "external",
+        "requires": "Known matching transmitter; phy, mhz, access, timeout_us, offset and expect_hex",
+        "status": "skipped"
+      },
+      {
+        "name": "rf.peer.private-1m",
+        "suite": "external",
+        "requires": "Known matching transmitter; phy, mhz, access, timeout_us, offset and expect_hex",
+        "status": "skipped"
+      },
+      {
+        "name": "rf.peer.private-2m",
+        "suite": "external",
+        "requires": "Known matching transmitter; phy, mhz, access, timeout_us, offset and expect_hex",
+        "status": "skipped"
+      },
+      {
+        "name": "rf.peer.zigbee-250k",
+        "suite": "external",
+        "requires": "Known matching transmitter; phy, mhz, access, timeout_us, offset and expect_hex",
+        "status": "skipped"
+      },
+      {
+        "name": "rf.peer.hybee-500k",
+        "suite": "external",
+        "requires": "Known matching transmitter; phy, mhz, access, timeout_us, offset and expect_hex",
+        "status": "skipped"
+      },
+      {
+        "name": "rf.peer.hybee-1m",
+        "suite": "external",
+        "requires": "Known matching transmitter; phy, mhz, access, timeout_us, offset and expect_hex",
+        "status": "skipped"
+      },
+      {
+        "name": "rf.peer.hybee-2m",
+        "suite": "external",
+        "requires": "Known matching transmitter; phy, mhz, access, timeout_us, offset and expect_hex",
+        "status": "skipped"
+      },
+      {
+        "name": "rf.peer.ant",
+        "suite": "external",
+        "requires": "Known matching transmitter; phy, mhz, access, timeout_us, offset and expect_hex",
+        "status": "skipped"
+      }
+    ],
+    "device": {
+      "magic": 826425676,
+      "abi": 7,
+      "chip": 1432615424,
+      "jedec": 1138888,
+      "clock_hz": 24000000,
+      "ram_base": 8650752,
+      "ram_size": 32768,
+      "arena": 8675328,
+      "arena_size": 4096,
+      "image_size": 22944,
+      "bss_start": 8673696,
+      "bss_end": 8675264,
+      "app_base": 24576,
+      "app_end": 65536,
+      "scratch": 118784,
+      "usb": 613056514
+    }
+  },
+  "stress": {
+    "seconds": 60,
+    "exchanges": 13002,
+    "payload_bytes": 6657024,
+    "median_ms": 4.611564003425883,
+    "max_ms": 5.302426005073357,
+    "stats": [
+      1008949976,
+      13174,
+      0,
+      3540858,
+      3633139,
+      0,
+      1638400,
+      0
+    ]
+  }
+}

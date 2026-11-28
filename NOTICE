@@ -1,11 +1,18 @@
 Ultimate 2C dongle
-Copyright (C) 2026 halhadus <eneshakan45@proton.me>
+Copyright (C) 2026 Halhadus <eneshakans45@proton.me>
+
+Local firmware and host code are GPL-3.0-or-later, except the adapted
+Telink startup in standalone/firmware/startup.S, which retains its
+Apache-2.0 header. Startup adaptations select the receiver header,
+32 KiB SRAM, resident/arena cache boundaries and local linker symbols.
 
 Includes U2C Firmware Toolkit host components from the preceding
 Halhadus/ultimate2c-xbox-media project, under GPL-3.0-or-later.
 Original file notices are retained. See SOURCES.md and LICENSE.
 
-The reference RAM CDC image includes Telink Semiconductor SDK components,
-Copyright Telink Semiconductor, under Apache License 2.0.
-See third_party/Apache-2.0.txt and the pinned SDK source for original notices.
-Vendor firmware is not included and is not covered by this project's license.
+Builds link Telink Semiconductor Platform SDK components under
+Apache License 2.0. See third_party/Apache-2.0.txt and the pinned SDK
+source for original notices. The build also extracts the SDK's
+68-byte pm_tim_recover_32k_rc routine and preserves its relocations.
+
+Vendor firmware is not distributed and is not covered by this license.

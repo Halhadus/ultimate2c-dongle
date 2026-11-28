@@ -1,84 +1,148 @@
-# Developing on the receiver
+# Development
 
-The default firmware exposes a native execution interface over the receiver's existing HID channel. Host tools compile C, verify the uploaded bytes, and call them with a 16-bit argument. There is no interpreter or C runtime on the receiver. A payload has the same hardware access as the firmware.
+The repository has two USB paths: the retained stock transport for backup/first installation, and the Lab CDC runtime for experiments and later application updates. Native programs use the CDC runtime. The former OEM slot and swap-overlay loaders are no longer part of the working tree.
 
-## Returning payloads
+## Build products
 
-The entry point is `unsigned int entry(unsigned int arg)`. Input is `0–65535`; the return value is 32 bits. Preserve the compiler's TC32 calling convention and return normally. Use short routines: the 4 KiB runner disables IRQs and the OEM USB handler waits for the result.
+Run the commands in the root [README](../README.md) to install the pinned SDK and TC32 toolchain. `standalone/build.py` builds the resident image and an independent Flash protection helper. `standalone/exercise.py build` builds the SDK programs and a header/symbol index.
 
-| Tool | Instruction VMA | Limit | Intended use |
-| --- | --- | ---: | --- |
-| `ramloader.py run` | `0x23C8` | 56 bytes | Small self-contained functions |
-| `ramloader.py run-wide` | `0x2350` | 120 bytes | Larger self-contained functions |
-| `ramloader.py run-large` | `0x1000` | 4096 bytes | Short functions without writable static storage |
-| `sdk_run.py` | `0x1000` | 4096 bytes | B87 SDK drivers, `.ram_code` and correctly mapped `.rodata` |
+| Output under `build/standalone/` | Purpose |
+| --- | --- |
+| `application.bin` | 40 KiB receiver application bank for install/update |
+| `sdk-image.bin` | Flat SRAM boot image before receiver wrapping |
+| `sdk-image.elf`, `sdk-image.lst`, `link.map` | Symbols, disassembly and placement |
+| `manifest.json` | SDK revision, section addresses, sizes and hashes |
+| `flash-control/` | Self-contained SRAM program for Flash protection, including older Lab builds |
+| `programs/<name>/` | Program ELF/BIN, disassembly, link map and manifest |
+| `programs/index.json` | Public SDK header functions, linkable symbols and all program manifests |
+
+Build output is not tracked. Keep the resident ELF and application together: programs import absolute addresses from that ELF and their manifests bind those imports to the application SHA-256. After a resident rebuild, rebuild programs before loading them.
+
+`U2C_SDK` selects the Platform SDK checkout. `U2C_TC` selects the directory containing `tc32-elf-gcc`, `ld`, `ar`, `nm` and `objdump`. The build checks the SDK Git revision and expected source patterns. The SDK checkout is not edited. Local substitutions adapt CDC transport, ADC GPIO setup, AES DMA timeouts and MDEC IRQ acknowledgement; [sources](../SOURCES.md) describes their origins. The build extracts a checked 68-byte SDK timer-recovery routine so its surrounding PM implementation does not consume resident SRAM.
+
+## A first program
+
+`standalone/examples/probe.c` reads the chip ID, obtains the runtime clock and returns a value derived from the argument. Build and execute it with:
 
 ```sh
-.venv/bin/python tools/ramloader.py run-large examples/wide_test.c 0x1234
-.venv/bin/python tools/sdk_run.py examples/sdk_probe.c --driver analog --driver timer --driver flash
+.venv/bin/python standalone/lab.py run standalone/examples/probe.c --arg 0x1234
 ```
 
-The simple runners put code and literal pools into the instruction section. Use `sdk_run.py` when C accesses read-only objects by pointer: it gives `.rodata` its physical SRAM data address. Returning runners reject `.data` and `.bss`; put mutable state on the stack or pass results through the return value. No libc is linked.
+A custom source can include `runtime.h` and the SDK headers. Use `--define NAME=value` for a preprocessor definition and repeat `--driver stem` to add specific B87 driver translation units. Referenced functions not already resident are resolved from the local SDK source archive and vendor library. Unused sections are discarded. All linked code, constants, writable state and static buffers must fit the arena.
 
-`sdk_run.py` accepts any top-level B87 driver C file present in the pinned SDK by its stem, for example `--driver gpio`, `--driver adc`, `--driver uart`, `--driver spi` or `--driver i2c`. Repeat `--extra-source path/to/helper.c` for additional translation units. `--rf-library` links `chip/B87/drivers/lib/libdriver.a`. Only referenced sections survive `--gc-sections`. Drivers with further dependencies may need more objects, and the complete linked image must still fit 4 KiB. Including a driver does not establish that its peripheral or pins work on this board.
+For a build without opening USB:
 
 ```sh
-.venv/bin/python tools/sdk_run.py --build-only
-.venv/bin/python tools/rf_scan.py --build-only
-.venv/bin/python tools/cdc_ram.py
+.venv/bin/python standalone/build.py --plugin standalone/examples/probe.c --output build/probe
 ```
 
-These commands compile without opening a USB device. SDK and CDC builds leave ELF, BIN and disassembly under `build/`. All compiler and linker errors stay on stderr. Use the pinned SDK and matching TC32 toolchain when comparing reference hashes.
+The Python interface is `host.runtime.Program(client, folder).load()` followed by `program.call(arg, data)`. The service table and driver contract are documented in [API.md](../standalone/API.md). There is no interpreter, allocator or memory sandbox. A native call is sent once; automatically repeating it could repeat hardware side effects.
 
-## USB applications and writable state
+## Resident commands
 
-[firmware/cdc_ram.c](../firmware/cdc_ram.c) is a working nonreturning application. Its SDK build includes USB control requests, descriptors, CDC endpoints, analog, timer and string support. The linker and ELF packer map code at instruction VMA `0x1000`, constants/data at corresponding physical SRAM addresses, and explicitly zero BSS. The entire image, including BSS, must fit 4096 bytes.
+Use `standalone/lab.py --help` and `<command> --help` for parameters. Put `--port /dev/ttyACM0` before the subcommand when selecting a port explicitly. Device discovery requires exactly one matching Lab port.
 
-To extend the application, edit its command handler, or build a separate C source:
+| Command | Operation |
+| --- | --- |
+| `info`, `stats`, `gpio`, `flash-info` | Device/build layout, transport counters, GPIO snapshot, Flash identification |
+| `read ADDRESS SIZE`, `write ADDRESS HEX` | Physical SRAM/MMIO reads and permitted writes |
+| `analog ADDRESS [SIZE]` | Analog bus reads; `--write-hex` writes bytes |
+| `bench`, `delay`, `random`, `adc` | Bounded CPU/timing/random/ADC operations |
+| `clock`, `clock-probe`, `clock-result` | Temporary selection, measured probe and retained probe result |
+| `timer`, `pwm`, `power`, `watchdog` | Resident timer, waveform configuration, CPU stall and watchdog control |
+| `aes KEY HEX` | One AES-128 ECB block; `--decrypt` reverses it, `--dma` accepts up to 2032 bytes |
+| `rf-config`, `scan`, `rf-rx`, `rf-tx`, `rf-tone`, `rf-stop` | Radio configuration and bounded operations |
+| `run SOURCE` | Compile, bind, upload and call a C program |
+| `backup FILE`, `flash FILE`, `restore FILE` | Full backup or application-only maintenance |
+| `update-status`, `reboot`, `rpc` | Update inspection, reset and named raw protocol requests |
+
+For example, configure a PHY before scanning or receiving:
 
 ```sh
-.venv/bin/python tools/cdc_ram.py --source firmware/cdc_ram.c
-.venv/bin/python tools/cdc_ram.py --source firmware/cdc_ram.c --launch
+.venv/bin/python standalone/lab.py rf-config --phy private-1m --mhz 2440 --power -30
+.venv/bin/python standalone/lab.py scan --start 2402 --end 2480 --step 1
+.venv/bin/python standalone/lab.py rf-rx --us 1000
+.venv/bin/python standalone/lab.py rf-stop
 ```
 
-The source option replaces the application's translation unit; it uses the same USB dependencies and entry ABI. The supplied application checks argument `0x4344` and identification word `0x5563FA00` before taking USB ownership. Keep equivalent startup checks when adapting it. For a different USB device class, the demo configuration, descriptor sources and build dependencies must also be changed.
+Radio configuration persists between commands until changed or reset. A raw transmit buffer starts with its four-byte DMA length and the PHY-specific packet bytes. The default `rf-tx` wrapper supplies a one-byte packet length; `--raw` accepts the complete DMA buffer. Matching access code, PHY, channel, packet format and CRC policy are required for peer tests.
 
-The launcher uses the 4 KiB swap trampoline, but the application never returns, so it does not swap memory back. HID disconnects and the host waits for a newly enumerated CDC port. Do not run HID tools during a CDC session. `exit` closes the host terminal; only reconnecting the receiver exits this application.
+A failed native call can leave peripheral state uncertain. Stop testing and reconnect if the receiver cannot answer. A power cycle clears RAM programs; it cannot undo Flash or OTP writes performed by arbitrary C. The standard host writes are bounded, but register access and SDK calls can change clocks, pins, DMA and nonvolatile storage.
 
-## Loader protocol
+## Hardware tests
 
-Loader requests use `app.read(channel, address, 4)` on HID report channel `0x81`. Replies are little-endian 32-bit values. Normal Flash reads remain available. Selector requests can write SRAM or execute code despite using the existing read transport.
-
-| Selector | Encoded address | Operation |
-| --- | --- | --- |
-| `0xC4` | `0xC4000000` | Handshake; returns physical slot `0x8423C8` |
-| `0xC1` | `0xC1000000 \| (index << 16) \| value16` | Write/readback a slot halfword; index `0–27` |
-| `0xC3` | `0xC3000000 \| (index << 16)` | Independently read a slot halfword |
-| `0xC5` | `0xC5000000 \| arg16` | Call absolute instruction VMA `0x23C8` |
-| `0xC2` | `0xC2000000 \| arg16` | Legacy relative-call diagnostic; not used for payload execution |
-
-The host forces `0xC5` and verifies 42 and 99 from separate constant-return uploads on every session. Execute requests are sent with one attempt; automatically retrying a native call could repeat its side effects. An upload is marked executable only after write echoes and full readback match.
-
-`reg OFFSET [SIZE]` and `sram OFFSET [SIZE]` perform aligned 32-bit reads. Size must be a multiple of four, from 4 to 4096. SRAM offsets stay within 32 KiB; MMIO offsets within `0x10000`. `save-sram OFFSET SIZE FILE` creates a new file. Some peripheral reads can clear flags or have other side effects.
-
-## Failure and recovery
-
-A payload can corrupt memory, change hardware configuration or hang the CPU. There is no hardware sandbox. Avoid Flash/OTP programming, cache remapping and unrelated pin or clock changes unless your application deliberately implements them. A normal power cycle discards SRAM payloads; it cannot undo a payload that writes nonvolatile storage.
-
-On a native timeout or uncertain execution state, reconnect before issuing further commands. The large runner deliberately avoids additional SRAM writes after an uncertain native call. Returning payloads restore their memory blocks on successful completion; RF applications still require a power cycle to restore the OEM RF initialization.
-
-The Flash tool compares the receiver's bootloader and calibration bytes against the supplied full backup, rejects pending updates, writes only the application bank, verifies its body before committing the first chunk, and reads the full bank back. The initial write plan performs reads only. Recovery still requires a working USB application or reachable receiver bootloader.
-
-## Offline checks
-
-The repository includes instruction-level tests for the loader and swap trampoline, plus host bounds and ELF packing checks. They do not substitute for a receiver test.
+The resident suite has 20 default cases, with options expanding it to 46:
 
 ```sh
-PYTHONPATH=tools .venv/bin/python tests/test_host.py
-PYTHONPATH=tools .venv/bin/python tests/test_large.py
-PYTHONPATH=tools .venv/bin/python tests/test_images.py
+.venv/bin/python standalone/lab.py selftest --clocks --rf-modes --pke --flash --tx --report build/standalone/resident.json
+```
+
+The extended suite adds RAM programs, hardware crypto comparisons, bounded receive in every PHY and power tests. The full selection contains 114 internal cases plus 31 external cases:
+
+```sh
+.venv/bin/python standalone/exercise.py build
+.venv/bin/python standalone/exercise.py test --reset-tests --report build/standalone/hardware.json
+```
+
+`--reset-tests` enables watchdog reset, software reset, deep sleep and 32 KiB retention. Without it those four cases are not run. Each result is written immediately. A transport failure is distinguished from an operation failure, and unrecoverable loss of the receiver stops the run. Reports retain raw program data and recovery errors.
+
+For an individual extended case, skip the resident suite explicitly:
+
+```sh
+.venv/bin/python standalone/exercise.py test --no-base --case power.suspend --report build/standalone/suspend.json
+.venv/bin/python standalone/exercise.py test --no-base --reset-tests --case power.retention-entry --case power.retention32k --report build/standalone/retention.json
+```
+
+Repeated `--case` selects from the extended case list; it does not filter the resident suite. Unknown names and reset cases without `--reset-tests` are rejected before opening USB. `power.retention-entry` is an explicitly selected wake-entry diagnostic, excluded from the default count. A failed dry run prevents the requested retention sleep.
+
+The stress command exchanges 256-byte echo payloads and records latency and firmware counters. Its `payload_bytes` counts both request and echo data, excluding framing overhead:
+
+```sh
+.venv/bin/python standalone/lab.py stress --seconds 60 --report build/standalone/stress.json
+```
+
+A passing configuration case does not verify a waveform or external signal path. The hardware document separates known-answer tests, completion flags and register readback. Test keys, fixed nonces and short random-output samples are laboratory inputs, not cryptographic deployment guidance.
+
+## External fixtures
+
+`standalone/exercise.py list` names the fixture cases and their arguments. Pass a JSON profile with `--external PATH`. The runner executes only entries supplied in that profile and reports the others as skipped. A profile entry must contain expected bytes or bounded expected words from the fixture.
+
+For example, after checking that PA2/PA3 are available on the board and wiring UART TX/RX together, the profile shape is:
+
+```json
+{
+  "uart.loopback": {
+    "args": [4, 8, 115200, 100000],
+    "payload_hex": "55423243",
+    "expect_hex": "55423243"
+  }
+}
+```
+
+Here `4` and `8` are the B87 SDK GPIO values for PA2 and PA3, not board connector numbers. This is a profile example, not a verified pin assignment for the unopened receiver. Select only pins established by board inspection. The runtime uses PA5/PA6 for USB.
+
+Audio output requires an instrument adapter that arms capture before the native call. RF peer cases require a nonempty known packet slice and a valid receive CRC. [API.md](../standalone/API.md) defines the remaining fixture parameters, range comparisons and adapter protocol. External programs can change pin mux or leave peripheral setup active; reconnect after a fixture session.
+
+## Offline verification
+
+The checks require Python, the native C compiler and built TC32 artifacts, but no connected receiver. Run each script as a separate process; several use native mocks or instruction models instead of `unittest` test classes:
+
+```sh
 PYTHONPATH=tools .venv/bin/python tests/test_flash.py
-PYTHONPATH=tools .venv/bin/python tests/test_loader.py
+.venv/bin/python - <<'PY'
+import subprocess, sys
+from pathlib import Path
+for path in sorted(Path('standalone/tests').glob('test_*.py')):
+    subprocess.run([sys.executable, str(path)], check=True)
+PY
 ```
 
-The last test requires `build/loader.bin` from a supported local backup. An alternate image can be selected through `U2C_TEST_IMAGE`. The reference CDC binary is provided for comparison; use the source builder and launcher to run the application.
+Coverage includes actual compiled protocol/storage/native-loader code, fragmented CDC transport, Flash bounds, update entry checks, persistent RAM state, resident hash binding, crypto composition, sleep recovery, retention entry instructions and watchdog/Timer2 ownership. ELF checks enforce section addresses, zeroed BSS and the 4 KiB program limit. Hardware measurements remain a separate requirement.
+
+## Diagnostic tools
+
+`tools/compare_sdk.py DUMP` searches a private 128 KiB dump for B87/B85 RF tables using the pinned SDK. It does not contact the receiver.
+
+`standalone/devsys.py` is for the Telink `248A:5320` debug interface. It supports protocol diagnosis, paced SRAM reads and focused wake-state capture. It can temporarily detach the kernel driver; `--keep-detached` leaves it detached. `--memory-only` and `--wake-state` use memory IN requests and skip analog-controller writes. Ordinary analog capture first verifies the chip and checks the analog-master clock, then changes only the controller address/read-control fields. It does not reset, halt or flash the receiver.
+
+The tested extended protocol recovered chip ID and focused retention evidence; full SRAM/analog capture remains unreliable. Partial files and transfer errors are preserved. Lab CDC is the supported path for normal experiments and application maintenance. Do not treat a DevSys USB identity as proof that the Lab application is running or that recovery has completed.

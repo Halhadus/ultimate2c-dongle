@@ -1,25 +1,36 @@
 # Sources
 
-Local research, loader, payloads and host integration: **Halhadus <eneshakan45@proton.me>**.
+Receiver research, local firmware, RAM programs and host integration: **Halhadus <eneshakans45@proton.me>**.
 
 ## Dependencies and prior work
 
-- [Halhadus/ultimate2c-xbox-media](https://github.com/Halhadus/ultimate2c-xbox-media), commit `3e84a0caa40d05ac24ec12056c15cece932eb52c`: the preceding controller firmware project. The Linux transport, update protocol and receiver flashing subset under `third_party/u2c_customfw/` are copied from that tree. GPL-3.0-or-later; existing file notices are retained.
+- [Halhadus/ultimate2c-xbox-media](https://github.com/Halhadus/ultimate2c-xbox-media), commit `3e84a0caa40d05ac24ec12056c15cece932eb52c`: the preceding controller firmware project. The Linux transport, update protocol and receiver flashing subset under `third_party/u2c_customfw/` come from that tree. GPL-3.0-or-later; original notices are retained.
 - [U2C Firmware Toolkit](https://github.com/arithon-f/8bitdo-ultimate-2c-toolkit), formerly carlosbrownef-source: original implementation behind that transport/flashing subset, and the controller's Xbox Bluetooth/rumble work. GPL-3.0-or-later.
-- [jgus-org/8bitdo-2c-re-flake](https://github.com/jgus-org/8bitdo-2c-re-flake): update and bootloader protocols, receiver Flash layout and recovery research. MIT; reference, no source copied here.
-- [Telink Platform SDK](https://github.com/telink-semi/tc_platform_sdk/tree/19fbf0cd289e558a4c299734380746e91ebdcd3f), V3.5.1: B87 headers, drivers, compiled RF library and USB demo. The SDK remains an external dependency. The reference CDC image links its USB, analog, timer and string components. Their copyright and Apache-2.0 notices apply; see [third_party/Apache-2.0.txt](third_party/Apache-2.0.txt).
-- [Telink TC32 Linux toolchain](https://doc.telink-semi.cn/tools/vsc/linux/toolchains/tc32_130_Linux.tar.xz): compiler, linker and binary utilities. Distributed separately under its own terms.
-- [TLSR835x catalog](https://wiki.telink-semi.cn/wiki/chip-series/TLSR835x-Series/) and [TLSR8355 datasheet](https://wiki.telink-semi.cn/doc/ds/DS-TLSR8355-E_Datasheet%20for%20Telink%202.4%20GHz%20RF%20SoC%20TLSR8355.pdf): commercial part and memory-map references.
+- [jgus-org/8bitdo-2c-re-flake](https://github.com/jgus-org/8bitdo-2c-re-flake): update/bootloader protocols, receiver Flash layout and recovery research. MIT; reference, no source copied here.
+- [Telink Platform SDK V3.5.1](https://github.com/telink-semi/tc_platform_sdk/tree/19fbf0cd289e558a4c299734380746e91ebdcd3f), pinned commit `19fbf0cd289e558a4c299734380746e91ebdcd3f`: B87 headers, peripheral drivers, compiled RF/PM/crypto library and USB demo. Apache-2.0; see [the license copy](third_party/Apache-2.0.txt) and each SDK file's notices.
+- [Telink TC32 Linux toolchain](https://doc.telink-semi.cn/tools/vsc/linux/toolchains/tc32_130_Linux.tar.xz): compiler, linker and binary utilities, distributed separately under their own terms.
+- [Telink Driver SDK Handbook](https://doc.telink-semi.cn/doc/en/software/res/sdk/driver/platform_sdk_handbook_en/): public driver API and platform reference.
+- [TLSR835x catalog](https://wiki.telink-semi.cn/wiki/chip-series/TLSR835x-Series/) and [TLSR8355 datasheet](https://wiki.telink-semi.cn/doc/ds/DS-TLSR8355-E_Datasheet%20for%20Telink%202.4%20GHz%20RF%20SoC%20TLSR8355.pdf): commercial part and memory-map references. The exact ordering code remains unconfirmed on the unopened receiver.
+- [Telink BDT guide](https://doc.telink-semi.cn/doc/en/software/res/tools/bdt_linux_mac/bdt_linux_mac_en/), BDT 1.6.4 USB memory routines and Web BDT: references for the optional DevSys diagnostic transport.
 
-The imported host subset does not include controller report descriptors, controller firmware recipes or the other toolkit tweaks. Their broader credits remain in the preceding project's [CREDITS.md](https://github.com/Halhadus/ultimate2c-xbox-media/blob/main/upstream/CREDITS.md).
+The imported host subset does not include controller report descriptors, controller firmware recipes or the toolkit's other modifications. Broader credits remain in the preceding project's [CREDITS.md](https://github.com/Halhadus/ultimate2c-xbox-media/blob/main/upstream/CREDITS.md).
 
-## Reference artifacts
+## SDK adaptations
 
-| File | Origin | SHA-256 |
-| --- | --- | --- |
-| `firmware/cdc-reference.bin` | Hardware-tested 2824-byte RAM CDC image, including zeroed BSS | `4f26a5b42f996bf82a515ddb8019a5bd76740e1b8a3f7555885f9f7bb75a9178` |
-| `data/rf-energy.csv` | Per-frequency summary of the two hardware sweeps | See the recorded scan results in [hardware.md](docs/hardware.md) |
+`standalone/firmware/startup.S` is adapted from Telink's B87 SRAM startup and retains its Apache-2.0 header. It selects 32 KiB SRAM, the receiver-compatible header, the resident/arena cache boundaries and local linker symbols.
 
-The CDC image is a volatile application, not a Flash image. Its source is `firmware/cdc_ram.c`; `tools/cdc_ram.py` specifies the external SDK translation units and build flags. The build uses `-fcommon` for the SDK USB header's tentative global and masks the TC32 entry-point tag with `0xFFFFFFFE` in the linker script.
+`standalone/build.py` copies the USB demo into a temporary build directory, supplies the Lab descriptors/configuration and replaces its CDC receive/control handling with the local framed transport. It also substitutes an ADC GPIO setup call, bounds AES DMA waits and corrects MDEC PM IRQ acknowledgement. These changes apply to temporary copies; the external SDK checkout is left intact.
 
-Vendor firmware belongs to 8BitDo. Full dumps, device identifiers, calibration data, toolchain executables and SDK source copies are not distributed in this repository. The loader builder operates on a local backup and checks the resulting application against the tested bank hash.
+The build extracts `pm_tim_recover_32k_rc` from the SDK's compiled PM object. It checks the routine's 52 instruction bytes, four ABS32 relocations and total 68-byte layout, then emits a separate section with the same code and relocated globals. This avoids pulling the entire monolithic PM section into the resident image. The generated routine remains Telink SDK code under its original license.
+
+The SDK source archive and vendor library remain external dependencies. Header and symbol indexes generated by the build describe the pinned SDK; they do not establish that every peripheral pin is bonded or routed on this board. Radio networking stacks are separate from the peripheral/PHY SDK.
+
+## Recorded measurements
+
+[data/hardware.json](data/hardware.json) contains the final complete interface-7 hardware run, the corresponding resident application hash and the 60-second transport stress result, recorded on 29 November 2026. The report includes 114 passing internal cases and 31 skipped external fixture cases. Its checks range from known-answer comparisons to configuration readback; the assessment fields preserve that distinction.
+
+[data/rf-energy.csv](data/rf-energy.csv) preserves the two receive-only OEM-layout RSSI sweeps over 2402–2480 MHz. Their acquisition settings and limits are recorded in [hardware findings](docs/hardware.md).
+
+The tested application bank SHA-256 is `cd33479dab17d9f137fbc2edf402cc3df417e33a34cac2d99867162edf250c0b`. Builds generate their own manifest rather than assuming that hash. RAM programs are separately hashed and bound to the resident image at build/load time. The recorded report describes the receiver measurements; offline checks cover host validation and malformed inputs.
+
+Vendor firmware belongs to 8BitDo. Full dumps, unit identifiers, calibration data, toolchain executables and SDK source copies are not distributed here. Installation uses the owner's local full backup and changes only the application bank. Generated firmware binaries link Telink SDK components and retain their license obligations.

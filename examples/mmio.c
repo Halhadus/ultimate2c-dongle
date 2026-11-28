@@ -1,1 +1,0 @@
-unsigned int entry(unsigned int offset) { volatile unsigned char *p = (volatile unsigned char *)(0x800000u + (offset & 0xfffcu)); return (unsigned int)p[0] | ((unsigned int)p[1] << 8) | ((unsigned int)p[2] << 16) | ((unsigned int)p[3] << 24); }

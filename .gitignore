@@ -4,6 +4,7 @@ __pycache__/
 /build/
 /deps/
 /backups/
+*.bin
 *.bin.json
 *.elf
 *.lst
